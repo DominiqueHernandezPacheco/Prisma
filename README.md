@@ -1,16 +1,27 @@
-# React + Vite
+# 🚀 Prisma: Space Biology Knowledge Engine
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+*A project developed for the NASA Space Apps Challenge 2025* 🌌
 
-Currently, two official plugins are available:
+Prisma is a specialized knowledge engine built to search, explore, and visualize data related to space biology. Designed during the NASA Space Apps hackathon, this platform provides an intuitive interface to query complex biological data in the context of space exploration.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Key Features
+* **Advanced Search Interface:** A dedicated and responsive search engine designed specifically for space biology resources.
+* **Dynamic Routing:** Seamless navigation between search queries and detailed result views.
+* **High-Performance Graphics:** Integrates `OGL` (WebGL) for lightweight, interactive graphical elements or data visualization.
+* **Blazing Fast:** Powered by Vite and React 19 for an optimal user experience.
 
-## React Compiler
+## 🛠️ Tech Stack
+* **Frontend:** React 19, React Router DOM
+* **Graphics/WebGL:** OGL
+* **Build Tool:** Vite
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## 🚀 Getting Started
 
-## Expanding the ESLint configuration
+### Prerequisites
+Make sure you have Node.js installed on your machine.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Installation
+1. Clone the repository
+2. Install the dependencies:
+   ```bash
+   npm install
