@@ -21,7 +21,6 @@ data/cache/
 data/generated/
 
 # Editor / tooling directories and files
-.claude/
 .vscode/*
 !.vscode/extensions.json
 .idea
