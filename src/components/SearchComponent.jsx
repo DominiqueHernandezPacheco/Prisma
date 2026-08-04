@@ -1,45 +1,50 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import '../SearchComponent.css'; 
+import '../SearchComponent.css';
 import nasaLogo from '../assets/nasaLogo.png';
 import lupaBusqueda from '../assets/lupaBusqueda.png';
-import allPublications from '/allPublications.json';
+import { searchArticles } from '../lib/api';
 
 function SearchComponent() {
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState('');
   const [suggestions, setSuggestions] = useState([]);
+  const abortRef = useRef(null);
 
   useEffect(() => {
-    if (searchTerm.length > 2) {
-      const filteredSuggestions = allPublications.filter(pub =>
-        pub.título.toLowerCase().includes(searchTerm.toLowerCase())
-      ).map(pub => pub.título);
-      setSuggestions(filteredSuggestions);
-    } else {
+    if (searchTerm.trim().length <= 2) {
       setSuggestions([]);
+      return;
     }
+
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+
+    const timer = setTimeout(() => {
+      searchArticles(searchTerm, { signal: controller.signal })
+        .then(({ results }) => setSuggestions(results.slice(0, 7)))
+        .catch((err) => {
+          if (err.name !== 'AbortError') setSuggestions([]);
+        });
+    }, 300);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, [searchTerm]);
 
   const handleSearch = (e) => {
     e.preventDefault();
     if (!searchTerm.trim()) return;
-    const results = allPublications.filter(pub =>
-      pub.título.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      (pub.autor && pub.autor.toLowerCase().includes(searchTerm.toLowerCase())) ||
-      (pub.keywords && pub.keywords.some(keyword => keyword.toLowerCase().includes(searchTerm.toLowerCase())))
-    );
-    // PASAMOS EL searchTerm EN EL ESTADO
-    navigate('/result', { state: { publications: results, searchTerm: searchTerm } });
+    navigate('/result', { state: { searchTerm } });
   };
 
-  const handleSuggestionClick = (suggestion) => {
-    setSearchTerm(suggestion);
-    const results = allPublications.filter(pub =>
-      pub.título.toLowerCase().includes(suggestion.toLowerCase())
-    );
-    // PASAMOS EL searchTerm EN EL ESTADO
-    navigate('/result', { state: { publications: results, searchTerm: suggestion } });
+  // El usuario ya eligió un artículo específico de la lista — vamos directo
+  // a su página en vez de repetir la búsqueda por ese título.
+  const handleSuggestionClick = (pub) => {
+    navigate(`/article/${pub.pmcid}`);
   };
 
   return (
@@ -63,9 +68,9 @@ function SearchComponent() {
       </form>
       {suggestions.length > 0 && (
         <ul className="suggestions-list">
-          {suggestions.slice(0, 7).map((s, index) => (
-            <li key={index} onClick={() => handleSuggestionClick(s)}>
-              {s}
+          {suggestions.map((pub) => (
+            <li key={pub.pmcid} onClick={() => handleSuggestionClick(pub)}>
+              {pub.título}
             </li>
           ))}
         </ul>

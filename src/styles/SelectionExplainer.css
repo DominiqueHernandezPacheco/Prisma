@@ -1,0 +1,66 @@
+.selection-explainer-scope {
+  position: relative;
+}
+
+.explain-trigger {
+  position: fixed;
+  transform: translate(-50%, -130%);
+  z-index: 200;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  white-space: nowrap;
+}
+
+.explain-trigger:hover {
+  background: var(--accent-strong);
+}
+
+.explain-popover {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  z-index: 200;
+  width: 260px;
+  background: #0f1526;
+  border: 1px solid var(--border-accent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: var(--shadow-soft);
+  margin-top: -10px;
+}
+
+.explain-popover-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.explain-popover-term {
+  margin: 0 0 6px;
+  font-weight: 700;
+  color: var(--accent-warm);
+  text-transform: capitalize;
+  padding-right: 16px;
+}
+
+.explain-popover-text {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.explain-popover-error {
+  color: #e66767;
+}

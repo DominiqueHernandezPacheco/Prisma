@@ -1,0 +1,40 @@
+:root {
+  --page-plane: #0d0d0d;
+  --surface-glass: rgba(255, 255, 255, 0.045);
+  --surface-glass-strong: rgba(57, 135, 229, 0.10);
+  --border-hairline: rgba(255, 255, 255, 0.12);
+  --border-accent: rgba(57, 135, 229, 0.35);
+  --text-primary: #ffffff;
+  --text-secondary: #c3c2b7;
+  --text-muted: #898781;
+  --accent: #3987e5;
+  --accent-strong: #86b6ef;
+  --accent-warm: #eda100;
+  --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background: radial-gradient(ellipse 1200px 800px at 50% -10%, #131a33 0%, #0d0d0d 55%, #07070a 100%)
+    fixed;
+  color: var(--text-primary);
+  font-family: Montserrat, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent-strong);
+}

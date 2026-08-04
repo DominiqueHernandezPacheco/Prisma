@@ -1,15 +1,15 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
-import SearchPage from './pages/SearchPage';
-// FIX: Import the component with its correct name
+import SearchPage from './Pages/SearchPage';
 import SearchResourceComponent from './components/SearchResourceComponent';
+import ArticlePage from './Pages/ArticlePage';
 
 function App() {
   return (
     <Routes>
       <Route path="/" element={<SearchPage />} />
-      {/* FIX: Use the correct component name here */}
       <Route path="/result" element={<SearchResourceComponent />} />
+      <Route path="/article/:pmcid" element={<ArticlePage />} />
     </Routes>
   );
 }

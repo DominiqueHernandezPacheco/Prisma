@@ -7,9 +7,14 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "ingest": "node --env-file=.env scripts/ingest/run.mjs",
+    "index": "node scripts/index/build.mjs",
+    "server": "node --env-file=.env server/index.mjs"
   },
   "dependencies": {
+    "express": "^5.2.1",
+    "force-graph": "^1.51.4",
     "ogl": "^1.0.11",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",

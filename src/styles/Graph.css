@@ -1,0 +1,20 @@
+.graph-view {
+  width: 100%;
+  height: 420px;
+  cursor: grab;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(120, 170, 255, 0.25);
+  background: #050508;
+}
+
+.graph-view:active {
+  cursor: grabbing;
+}
+
+.graph-hint {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 8px 0 0;
+}
