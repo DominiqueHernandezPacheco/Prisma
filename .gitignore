@@ -11,6 +11,14 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+
+# Ingesta: cache de PMC/lista de publicaciones (regenerable, ~100MB+)
+data/cache/
+# Caches de LLM en runtime (extracción, overview) — crecen con el uso,
+# no son parte del código. data/index/corpus.json SÍ se versiona (es el
+# índice de búsqueda que necesita la app para funcionar sin re-indexar).
+data/generated/
 
 # Editor directories and files
 .vscode/*
